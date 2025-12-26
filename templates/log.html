@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <style>
+        body { font-family: Arial; background: #1d2b64; }
+        .box { width:35%; margin:120px auto; background:white; padding:40px; border-radius:10px; }
+        input { width:100%; padding:10px; margin:10px 0; border-radius:5px; border:1px solid #ccc; }
+        button { width:100%; padding:12px; background:#1d2b64; color:white; border:none; margin-top:10px; border-radius:5px; cursor:pointer; }
+        .error { background:#f8d7da; color:#721c24; padding:10px; border-radius:5px; margin-bottom:10px; }
+         .nav a {
+            color: white;
+            margin: 15px;
+            text-decoration: none;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+    <a href="/">Home</a>
+    <a href="/login/">Login</a>
+    <a href="/register/">Register</a>
+    <a href="/about/">About</a>
+</div>
+
+
+<div class="box">
+    <h2>Login</h2>
+
+    {% if form.errors %}
+        <div class="error">
+            {% for field in form %}
+                {% for error in field.errors %}
+                    {{ error }}<br>
+                {% endfor %}
+            {% endfor %}
+            {% for error in form.non_field_errors %}
+                {{ error }}<br>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Login</button>
+    </form>
+</div>
+
+</body>
+</html>

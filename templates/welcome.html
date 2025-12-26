@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: rebeccapurple;
+        }
+        .box {
+            width: 40%;
+            margin: 150px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        a {
+            padding: 10px 25px;
+            background: #1d2b64;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+         .nav a {
+            color: white;
+            margin: 15px;
+            text-decoration: none;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    
+
+
+<div class="box">
+    <h2>Welcome {{ user.first_name }} {{ user.last_name }}</h2>
+    <p>You are successfully logged in.</p>
+    <a href="/">logout </a>
+</div>
+
+</body>
+</html>

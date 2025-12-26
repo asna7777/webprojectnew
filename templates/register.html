@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <style>
+        body { font-family: Arial; background: plum; }
+        .box { width:35%; margin:100px auto; background:white; padding:50px; border-radius:10px; box-shadow:0 4px 8px rgba(0,0,0,0.2); }
+        input { width:100%; padding:10px; margin:5px 0; border-radius:5px; border:1px solid #ccc; }
+        button { width:100%; padding:12px; background:#171a2a; color:white; border:none; margin-top:10px; border-radius:5px; cursor:pointer; }
+        label { display:block; margin-top:10px; font-weight:bold; }
+        .error { color:red; font-size:14px; margin-top:2px; }
+        .success { color:green; font-size:14px; margin-bottom:10px; }
+         .nav a {
+            color: white;
+            margin: 15px;
+            text-decoration: none;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+    <a href="/">Home</a>
+    <a href="/login/">Login</a>
+    <a href="/register/">Register</a>
+    <a href="/about/">About</a>
+</div>
+
+
+<div class="box">
+    <h2>Register</h2>
+
+    <!-- Success messages at top -->
+    {% if messages %}
+        {% for message in messages %}
+            {% if message.tags == 'success' %}
+                <div class="success">{{ message }}</div>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <!-- First Name -->
+        <label>First Name</label>
+        {{ form.first_name }}
+        {% for error in form.first_name.errors %}
+            <div class="error">{{ error }}</div>
+        {% endfor %}
+
+        <!-- Last Name -->
+        <label>Last Name</label>
+        {{ form.last_name }}
+        {% for error in form.last_name.errors %}
+            <div class="error">{{ error }}</div>
+        {% endfor %}
+
+        <!-- Username -->
+        <label>Username</label>
+        {{ form.username }}
+        {% for error in form.username.errors %}
+            <div class="error">{{ error }}</div>
+        {% endfor %}
+
+        <!-- Password -->
+        <label>Password</label>
+        {{ form.password1 }}
+        {% for error in form.password1.errors %}
+            <div class="error">{{ error }}</div>
+        {% endfor %}
+
+        <!-- Confirm Password -->
+        <label>Confirm Password</label>
+        {{ form.password2 }}
+        {% for error in form.password2.errors %}
+            <div class="error">{{ error }}</div>
+        {% endfor %}
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p>Already registered? <a href="/login/">Login</a></p>
+</div>
+
+</body>
+</html>
